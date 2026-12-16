@@ -1,3 +1,5 @@
+import sys
+from live import run_live_monitor
 from monitors.system_info import get_system_info
 from monitors.cpu import get_cpu_details
 from monitors.memory import get_memory_details
@@ -122,4 +124,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+
+    if "--live" in sys.argv:
+        run_live_monitor()
+
+    else:
+        main()
