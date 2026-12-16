@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Application runtime data
+/data/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Application logs
+*.log
+*.log.*
+
+# Test cache
+.pytest_cache/
+
+# Python virtual environment
+.venv/

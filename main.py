@@ -125,8 +125,16 @@ def main():
 
 if __name__ == "__main__":
 
-    if "--live" in sys.argv:
+    if "--gui" in sys.argv:
+
+        from dashboard import run_dashboard
+
+        run_dashboard()
+
+    elif "--live" in sys.argv:
+
         run_live_monitor()
 
     else:
+
         main()
