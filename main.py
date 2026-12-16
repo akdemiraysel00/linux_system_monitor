@@ -1,6 +1,8 @@
 from monitors.system_info import get_system_info
 from monitors.cpu import get_cpu_details
-
+from monitors.memory import get_memory_details
+from monitors.disk import get_disk_details
+from monitors.network import get_network_details
 
 def main():
 
@@ -67,6 +69,55 @@ def main():
     print(f"Interrupts: {cpu['interrupts']:,}")
     print(f"Soft Interrupts: {cpu['soft_interrupts']:,}")
 
+    memory = get_memory_details()
+
+    print("\n--- MEMORY INFORMATION ---")
+
+    print(f"Total RAM: {memory['total_ram']} GiB")
+    print(f"Used RAM: {memory['used_ram']} GiB")
+    print(f"Available RAM: {memory['available_ram']} GiB")
+    print(f"RAM Usage: {memory['ram_usage']}%")
+    print(f"Cached RAM: {memory['cached_ram']} GiB")
+    print(f"Buffer RAM: {memory['buffer_ram']} GiB")
+
+    print(f"Total Swap: {memory['total_swap']} GiB")
+    print(f"Used Swap: {memory['used_swap']} GiB")
+    print(f"Swap Usage: {memory['swap_usage']}%")
+
+
+    disk = get_disk_details()
+
+    print("\n--- DISK INFORMATION ---")
+
+    print(f"Total Disk: {disk['total_disk']} GiB")
+    print(f"Used Disk: {disk['used_disk']} GiB")
+    print(f"Free Disk: {disk['free_disk']} GiB")
+    print(f"Disk Usage: {disk['disk_usage']}%")
+
+    print(f"Read Operations: {disk['read_count']}")
+    print(f"Write Operations: {disk['write_count']}")
+    print(f"Total Read: {disk['read_gib']} GiB")
+    print(f"Total Written: {disk['write_gib']} GiB")
+
+
+    network = get_network_details()
+
+    print("\n--- NETWORK INFORMATION ---")
+
+    print(f"Total Sent: {network['total_sent']} GiB")
+    print(f"Total Received: {network['total_received']} GiB")
+
+    print(f"Upload Speed: {network['upload_speed']} KiB/s")
+    print(f"Download Speed: {network['download_speed']} KiB/s")
+
+    print(f"Packets Sent: {network['packets_sent']}")
+    print(f"Packets Received: {network['packets_received']}")
+
+    print(f"Incoming Errors: {network['incoming_errors']}")
+    print(f"Outgoing Errors: {network['outgoing_errors']}")
+
+    print(f"Incoming Drops: {network['incoming_drops']}")
+    print(f"Outgoing Drops: {network['outgoing_drops']}")
     print("=" * 50)
 
 
